@@ -1,0 +1,15 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:screenshots|report)(?:/|$) - [F,NC,L]
+    RewriteRule ^(?:Vulnerable|Secure)/Python(?:/|$) - [F,NC,L]
+    RewriteRule ^(?:Vulnerable|Secure)/PHP/(?:database|includes)(?:/|$) - [F,NC,L]
+    RewriteRule ^\.git(?:/|$) - [F,NC,L]
+</IfModule>
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "(?i)(^\.|\.((sql|sqlite|db|log|bak|py|ps1|bat|md|zip|pdf|docx|xlsx|env))$)">
+        Require all denied
+    </FilesMatch>
+</IfModule>
